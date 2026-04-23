@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🔐 Login</h1>
+</div>
+
+<div class="container">
+
+<form id="loginForm">
+
+    <div class="menu-item">
+        <label>Username</label>
+        <input type="text" id="username" required>
+    </div>
+
+    <div class="menu-item">
+        <label>Password</label>
+        <input type="password" id="password" required>
+    </div>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<p id="error" style="color:red;"></p>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if (username === "admin" && password === "1234") {
+        localStorage.setItem("loggedIn", "true");
+        window.location.replace("index.html");
+    } else {
+        document.getElementById("error").textContent = "Invalid username or password!";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Login Check -->
+    <script>
+        if (localStorage.getItem("loggedIn") !== "true") {
+            window.location.replace("login.html");
+        }
+    </script>
+
+    <style>
+        /* Small UI enhancements (only for this page) */
+        .success-msg {
+            text-align: center;
+            color: #27ae60;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccc;
+            font-size: 15px;
+        }
+
+        .total-final {
+            margin-top: 15px;
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            padding: 10px;
+            background: #3498db;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>✅ Order Confirmation</h1>
+</div>
+
+<div class="container">
+
+    <p class="success-msg">🎉 Your order has been placed successfully!</p>
+
+    <div id="orderDetails"></div>
+
+    <div id="finalTotal" class="total-final"></div>
+
+    <a href="index.html" class="back-btn">⬅ Back to Menu</a>
+
+</div>
+
+<script>
+let order = JSON.parse(localStorage.getItem("order")) || [];
+let detailsDiv = document.getElementById("orderDetails");
+let total = 0;
+
+if (order.length > 0) {
+    order.forEach(item => {
+        let div = document.createElement("div");
+        div.classList.add("order-item");
+
+        let itemTotal = item.price * item.qty;
+
+        div.innerHTML = `
+            <span>${item.name} x ${item.qty}</span>
+            <span>₹${itemTotal}</span>
+        `;
+
+        detailsDiv.appendChild(div);
+        total += itemTotal;
+    });
+
+    document.getElementById("finalTotal").textContent = "Total Amount: ₹" + total;
+
+} else {
+    detailsDiv.innerHTML = "<p style='text-align:center;'>No order found.</p>";
+}
+</script>
+
+</body>
+</html>
